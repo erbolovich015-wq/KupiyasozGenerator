@@ -1,10 +1,11 @@
 
 name: Build Android APK
 
-on:
+'on':
   workflow_dispatch:
   push:
-    branches: [main]
+    branches:
+      - main
 
 jobs:
   build:
@@ -24,9 +25,8 @@ jobs:
         uses: android-actions/setup-android@v3
 
       - name: Extract project
-        run: |
-          unzip -q KupiyasozGenerator-cloud-ready.zip -d .
-      
+        run: unzip -q KupiyasozGenerator-cloud-ready.zip -d .
+
       - name: Build APK
         run: |
           cd KupiyasozGenerator
@@ -37,4 +37,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: KupiyasozGenerator-APK
-          path: '**/build/outputs/apk/debug/*.apk'
+          path: KupiyasozGenerator/app/build/outputs/apk/debug/app-debug.apk
